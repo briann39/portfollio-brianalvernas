@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brian Alvernas</title>
+    <link rel="stylesheet" href="./dist/output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Esto evita que el header sticky tape el título de la sección al llegar */
+      section {
+        scroll-margin-top: 80px;
+      }
+    </style>
+
+    <!-- Inyección de estilos rápidos para asegurar que Bebas Neue funcione de inmediato -->
+    <style>
+      .font-bebas {
+        font-family: "Bebas Neue", sans-serif;
+      }
+      .font-sans-custom {
+        font-family: "Open Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="relative font-sans-custom overflow-x-hidden bg-[var(--color-fondo)]"
+  >
+    <!-- Loader -->
+    <div
+      id="loader"
+      class="fixed inset-0 bg-[var(--color-fondo)] flex flex-col items-center justify-center z-[9999] transition-opacity duration-700"
+    >
+      <div class="flex items-center gap-3 cursor-pointer group">
+        <div
+          class="relative w-9 h-9 bg-blue-600 rounded-lg p-0.5 shadow-lg shadow-blue-500/20 group-hover:rotate-6 transition-transform duration-300 flex items-center justify-center"
+        >
+          <div
+            class="w-full h-full bg-black rounded-[6px] flex items-center justify-center"
+          >
+            <div class="w-4 h-4 bg-blue-400 rounded-[3px] animate-pulse"></div>
+          </div>
+          <div
+            class="absolute -top-1 -right-1 w-2 h-2 bg-cyan-400 rounded-sm"
+          ></div>
+        </div>
+        <span class="text-white font-bebas tracking-widest text-xl"
+          >BRIAN <span class="text-blue-400 font-light">ALVERNAS</span></span
+        >
+      </div>
+      <div class="flex gap-2 mt-10">
+        <span
+          class="size-3 animate-ping rounded-full bg-indigo-600 dark:bg-indigo-300"
+        ></span>
+        <span
+          class="size-3 animate-ping rounded-full bg-indigo-600 [animation-delay:0.2s] dark:bg-indigo-300"
+        ></span>
+        <span
+          class="size-3 animate-ping rounded-full bg-indigo-600 [animation-delay:0.4s] dark:bg-indigo-300"
+        ></span>
+      </div>
+    </div>
+    <!-- HEADER TRANSPARENTE MODERNO -->
+    <header
+      class="fixed top-0 left-0 z-50 bg-black/80 backdrop-blur-md flex w-full h-20 md:px-16 px-6 items-center justify-between border-b border-blue-500/10"
+    >
+      <div class="flex items-center gap-3 cursor-pointer group">
+        <div
+          class="relative w-9 h-9 bg-blue-600 rounded-lg p-0.5 shadow-lg shadow-blue-500/20 group-hover:rotate-6 transition-transform duration-300 flex items-center justify-center"
+          onclick="goHero()"
+        >
+          <div
+            class="w-full h-full bg-black rounded-[6px] flex items-center justify-center"
+          >
+            <div class="w-4 h-4 bg-blue-400 rounded-[3px] animate-pulse"></div>
+          </div>
+          <div
+            class="absolute -top-1 -right-1 w-2 h-2 bg-cyan-400 rounded-sm"
+          ></div>
+        </div>
+        <span class="text-white font-bebas tracking-widest text-xl"
+          >BRIAN <span class="text-blue-400 font-light">ALVERNAS</span></span
+        >
+      </div>
+
+      <nav class="hidden md:block">
+        <ul
+          class="flex gap-8 text-gray-400 text-xs font-semibold uppercase tracking-widest"
+        >
+          <li>
+            <a
+              href="#hero"
+              class="text-blue-400 border-b border-blue-400 pb-1 transition-all"
+              >Inicio</a
+            >
+          </li>
+          <li>
+            <a
+              href="#aboutme"
+              class="hover:text-blue-400 transition-colors pb-1"
+              >Sobre mi</a
+            >
+          </li>
+          <li>
+            <a
+              href="#estudios"
+              class="hover:text-blue-400 transition-colors pb-1"
+              >Estudios</a
+            >
+          </li>
+          <li>
+            <a href="#skills" class="hover:text-blue-400 transition-colors pb-1"
+              >Habilidades</a
+            >
+          </li>
+          <li>
+            <a
+              href="#projects"
+              class="hover:text-blue-400 transition-colors pb-1"
+              >Proyectos</a
+            >
+          </li>
+          <li>
+            <a
+              href="#contacto"
+              class="hover:text-blue-400 transition-colors pb-1"
+              >Contacto</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center justify-center gap-4">
+        <label
+          for="AcceptConditions"
+          class="relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-blue-500"
+        >
+          <input type="checkbox" id="AcceptConditions" class="peer sr-only" />
+
+          <span
+            class="absolute inset-y-0 start-0 m-1 size-6 rounded-full bg-gray-300 ring-[6px] ring-white transition-all ring-inset peer-checked:start-8 peer-checked:w-2 peer-checked:bg-white peer-checked:ring-transparent"
+          >
+          </span>
+        </label>
+        <button
+          class="bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-xl font-bold shadow-lg shadow-green-600/20 active:scale-98 transition-all duration-300 cursor-pointer px-5"
+          onclick="goContact()"
+        >
+          Contactar
+        </button>
+
+        <button
+          class="md:hidden text-white p-2 focus:outline-none cursor-pointer hover:bg-blue-500/10 rounded-lg transition-colors border border-transparent hover:border-blue-500/20"
+          onclick="toggleMenu()"
+        >
+          <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="absolute top-20 left-0 w-full bg-slate-950/95 backdrop-blur-lg border-b border-blue-500/20 flex flex-col gap-4 p-6 font-medium text-gray-400 shadow-2xl hidden md:hidden transition-all duration-300"
+      >
+        <a
+          href="#hero"
+          class="text-blue-400 py-2 border-b border-blue-500/5 tracking-wide"
+          >Inicio</a
+        >
+        <a href="#aboutme" class="hover:text-blue-400 transition-colors pb-1"
+          >Sobre mi</a
+        >
+        <a href="#estudios" class="hover:text-blue-400 transition-colors pb-1"
+          >Estudios</a
+        >
+        <a href="#skills" class="hover:text-blue-400 transition-colors pb-1"
+          >Habilidades</a
+        >
+        <a href="#projects" class="hover:text-blue-400 transition-colors pb-1"
+          >Proyectos</a
+        >
+        <a href="#contacto" class="hover:text-white py-2 tracking-wide"
+          >Contacto</a
+        >
+
+        <button
+          class="bg-green-600 hover:bg-green-500 text-white py-3 rounded-xl font-bold mt-2 shadow-lg shadow-green-600/20 active:scale-98 transition-all cursor-pointer"
+          onclick="goContact()"
+        >
+          Contactar
+        </button>
+      </div>
+    </header>
+    <!-- ARREGLADO: Menú inferior flotante (sticky bottom-0 z-50) -->
+    <div class="fixed bottom-10 left-0 right-0 z-50 flex justify-center">
+      <div
+        class="flex p-1.5 bg-black/60 backdrop-blur-md rounded-xl gap-1.5 border border-white/10 shadow-xl"
+      >
+        <a
+          href="./src/CV-brianAlvernas-.pdf"
+          target="_blank"
+          class="h-12 flex gap-5 items-center justify-center px-5 bg-green-600 hover:bg-green-500 text-white transition-all duration-300 rounded-lg cursor-pointer shadow-lg shadow-green-600/20 font-sans-custom"
+        >
+          CV
+          <i class="fa-solid fa-download"></i>
+        </a>
+
+        <!-- Botón 1: Llamar (Estilizado como botón destacado en verde para contraste limpio) -->
+        <a
+          href="tel:+59899592441"
+          class="h-12 w-16 flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 rounded-lg cursor-pointer shadow-lg shadow-green-600/20"
+        >
+          <i class="fa-solid fa-phone text-sm"></i>
+        </a>
+
+        <!-- Botón 2: Correo electrónico -->
+        <a
+          href="mailto:brianalvernas@outlook.com"
+          class="h-12 w-16 flex items-center justify-center border border-white/10 hover:border-white hover:bg-white/10 text-gray-400 hover:text-white transition-all duration-300 rounded-lg cursor-pointer"
+        >
+          <i class="fa-solid fa-envelope text-sm"></i>
+        </a>
+
+        <!-- Botón 3: GitHub -->
+        <a
+          href="https://github.com/briann39"
+          target="_blank"
+          class="h-12 w-16 flex items-center justify-center border border-white/10 hover:border-white hover:bg-white/10 text-gray-400 hover:text-white transition-all duration-300 rounded-lg cursor-pointer"
+        >
+          <i class="fa-brands fa-github text-sm"></i>
+        </a>
+
+        <!-- Botón 4: LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/briannn39"
+          target="_blank"
+          class="h-12 w-16 flex items-center justify-center border border-white/10 hover:border-white hover:bg-white/10 text-gray-400 hover:text-white transition-all duration-300 rounded-lg cursor-pointer"
+        >
+          <i class="fa-brands fa-linkedin text-sm"></i>
+        </a>
+      </div>
+    </div>
+    <!-- SECCION 1: Hero Moderno -->
+    <div class="absolute top-0 left-0 -z-10 bg-black w-screen h-screen"></div>
+    <section id="hero" class="relative w-full h-screen bg-black out0b">
+      <div class="relative w-full h-full overflow-hidden">
+        <!-- Video de fondo -->
+        <video
+          class="absolute top-0 left-0 w-full h-full object-cover"
+          autoplay
+          loop
+          muted
+          playsinline
+        >
+          <source src="./src/14519250_3840_2160_25fps.mp4" type="video/mp4" />
+          Tu navegador no soporta videos.
+        </video>
+
+        <!-- Capa de oscurecimiento (Gradiente: negro sólido abajo, transparente arriba) -->
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center justify-between pb-12 md:px-20 px-6 z-10"
+        >
+          <!-- Título Central -->
+          <div
+            class="text-center w-full mt-40"
+            data-aos="zoom-in"
+            data-aos-duration="1500"
+          >
+            <h2
+              class="font-bebas text-white text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-wide leading-[0.9] animate-fade-in"
+            >
+              ¿Buscas un desarrollador para transformar una idea en producto?
+            </h2>
+            <p
+              class="text-gray-200 text-lg md:text-2xl mt-6 font-light leading-relaxed"
+            >
+              Soy Brian Alvernas, desarrollador de Software
+            </p>
+          </div>
+
+          <!-- Contenedor Principal Inferior (Grid responsivo: 1 col en móvil, 3 col en PC) -->
+          <div
+            class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-8 items-center justify-between border-t border-white/10 pt-8"
+          >
+            <!-- Bloque 1: Eslogan o Título Breve -->
+            <div
+              class="text-white font-sans-custom text-center md:text-left order-2 md:order-1"
+            >
+              <p class="text-xs uppercase tracking-widest text-gray-400">
+                Desarrollador
+              </p>
+              <h2 class="text-lg font-bold tracking-tight text-gray-200">
+                FULL - STACK
+              </h2>
+            </div>
+            <div class="order-2"></div>
+            <!-- Bloque 3: Contacto Destacado -->
+            <div
+              class="flex flex-col items-center md:items-end text-white font-sans-custom tracking-wider text-sm order-3"
+            >
+              <a
+                href="mailto:brianalvernas@outlook.com"
+                class="hover:text-green-400 transition-colors duration-300 pb-1 font-medium"
+              >
+                brianalvernas@outlook.com
+              </a>
+              <!-- Línea decorativa con animación sutil -->
+              <div
+                class="w-full max-w-[200px] h-[2px] bg-gradient-to-r from-transparent via-white to-transparent md:to-white"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECCION 2: Estadísticas de Impacto (Stats) -->
+    <section
+      id="estadisticas"
+      class="font-sans-custom max-w-7xl mx-auto my-12 px-4"
+    >
+      <!-- Contenedor del Grid (Se adapta de 2 columnas en móviles a 4 en pantallas grandes) -->
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-6 p-8 border border-gray-200 rounded-2xl bg-[var(--color-fondo-2)] items-center justify-items-center shadow-2xl"
+        data-aos="zoom-in"
+        data-aos-offset="250"
+        data-aos-duration="1000"
+      >
+        <!-- Métrica 1 -->
+        <div class="flex flex-col items-center text-center gap-1 w-full p-2">
+          <span
+            class="text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight"
+          >
+            +3
+          </span>
+          <p
+            class="text-xs uppercase font-bold tracking-widest text-gray-400 mt-1"
+          >
+            Año
+          </p>
+          <p class="text-sm font-medium text-[var(--color-texto)]">
+            Programando
+          </p>
+        </div>
+
+        <!-- Métrica 2 -->
+        <div
+          class="flex flex-col items-center text-center gap-1 w-full p-2 border-l border-transparent sm:border-gray-100 lg:border-gray-200"
+        >
+          <span
+            class="text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight"
+          >
+            +25
+          </span>
+          <p
+            class="text-xs uppercase font-bold tracking-widest text-gray-400 mt-1"
+          >
+            Proyectos
+          </p>
+          <p class="text-sm font-medium text-[var(--color-texto)]">
+            Publicados en producción
+          </p>
+        </div>
+
+        <!-- Métrica 3 -->
+        <div
+          class="flex flex-col items-center text-center gap-1 w-full p-2 border-l border-gray-100 lg:border-gray-200"
+        >
+          <span
+            class="text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight"
+          >
+            5+
+          </span>
+          <p
+            class="text-xs uppercase font-bold tracking-widest text-gray-400 mt-1"
+          >
+            Tecnologías
+          </p>
+          <p class="text-sm font-medium text-[var(--color-texto)]">
+            Dominadas con fluidez
+          </p>
+        </div>
+
+        <!-- Métrica 4 -->
+        <div
+          class="flex flex-col items-center text-center gap-1 w-full p-2 border-l border-transparent sm:border-gray-100 lg:border-gray-200"
+        >
+          <span
+            class="text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight"
+          >
+            100%
+          </span>
+          <p
+            class="text-xs uppercase font-bold tracking-widest text-gray-400 mt-1"
+          >
+            Perfil
+          </p>
+          <p class="text-sm font-medium text-[var(--color-texto)]">
+            Autodidacta y Proactivo
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- SECCION 3: Sobre Mí (About Me) -->
+    <section
+      id="aboutme"
+      class="flex items-center justify-center font-sans-custom px-4"
+    >
+      <div class="max-w-7xl py-20 w-full flex flex-col gap-8">
+        <!-- Encabezado -->
+        <div
+          class="w-full flex flex-col gap-1"
+          data-aos="fade-down"
+          data-aos-duration="1500"
+        >
+          <p
+            class="text-xs uppercase tracking-widest text-gray-500 font-semibold"
+          >
+            About me
+          </p>
+          <h2
+            class="text-3xl font-bold tracking-tight text-[var(--color-texto-2)]"
+          >
+            Hi! I'm Brian
+          </h2>
+        </div>
+
+        <!-- Descripción Principal -->
+        <p
+          class="text-[var(--color-texto)] text-justify leading-relaxed"
+          data-aos="fade-left"
+          data-aos-duration="1500"
+        >
+          Soy un desarrollador apasionado por la tecnología y la creación de
+          proyectos digitales. Me gusta transformar ideas en aplicaciones y
+          herramientas útiles, explorando constantemente nuevas tecnologías y
+          formas de resolver problemas. Actualmente desarrollo proyectos web,
+          experimento con inteligencia artificial y trabajo en ideas que
+          combinan software, productividad y experiencias digitales. Disfruto
+          aprender por mi cuenta, enfrentar desafíos técnicos y mejorar mis
+          habilidades día a día. Mi objetivo es seguir creciendo como
+          desarrollador, crear productos propios y convertir mis proyectos en
+          soluciones que aporten valor a las personas y los negocios.
+        </p>
+
+        <!-- Datos de Contacto (Grid responsivo) -->
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-6 py-4 border-y border-gray-200"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
+          <div>
+            <p
+              class="text-xs uppercase font-bold tracking-widest text-gray-500"
+            >
+              Email
+            </p>
+            <p
+              class="text-sm font-medium tracking-tight text-[var(--color-texto)] break-all"
+            >
+              brianalvernas@outlook.com
+            </p>
+          </div>
+          <div>
+            <p
+              class="text-xs uppercase font-bold tracking-widest text-gray-500"
+            >
+              Celular
+            </p>
+            <p
+              class="text-sm font-medium tracking-tight text-[var(--color-texto)]"
+            >
+              +598 (99) 592 441
+            </p>
+          </div>
+          <div>
+            <p
+              class="text-xs uppercase font-bold tracking-widest text-gray-500"
+            >
+              Ubicacion
+            </p>
+            <p
+              class="text-sm font-medium tracking-tight text-[var(--color-texto)]"
+            >
+              Montevideo, Uruguay
+            </p>
+          </div>
+          <div>
+            <p
+              class="text-xs uppercase font-bold tracking-widest text-gray-500"
+            >
+              Lenguajes
+            </p>
+            <p
+              class="text-sm font-medium tracking-tight text-[var(--color-texto)]"
+            >
+              Español e Inglés
+            </p>
+          </div>
+        </div>
+
+        <!-- Secciones de Historia (Grid responsivo + Iconos variados) -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-4"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
+          <!-- Tarjeta 1 -->
+          <div class="flex flex-col gap-2">
+            <div
+              class="flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-fondo-2)] text-blue-600 mb-1"
+            >
+              <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </div>
+            <h3
+              class="text-lg font-bold tracking-wide text-[var(--color-texto-2)] font-sans-custom"
+            >
+              Cómo empecé
+            </h3>
+            <p
+              class="text-justify text-[var(--color-texto)] text-sm leading-relaxed"
+            >
+              Mi interés por la programación nació por la curiosidad de entender
+              cómo funcionan las aplicaciones y los sitios web. Lo que comenzó
+              como un hobby se convirtió en una pasión por crear y aprender.
+            </p>
+          </div>
+
+          <!-- Tarjeta 2 -->
+          <div class="flex flex-col gap-2">
+            <div
+              class="flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-fondo-2)] text-blue-600 mb-1"
+            >
+              <i class="fa-solid fa-code text-lg"></i>
+            </div>
+            <h3
+              class="text-lg font-bold tracking-wide text-[var(--color-texto-2)] font-sans-custom"
+            >
+              Lo que hago
+            </h3>
+            <p
+              class="text-justify text-[var(--color-texto)] text-sm leading-relaxed"
+            >
+              Actualmente desarrollo aplicaciones web, diseño interfaces
+              modernas y trabajo en proyectos relacionados con inteligencia
+              artificial, automatización y herramientas digitales.
+            </p>
+          </div>
+
+          <!-- Tarjeta 3 -->
+          <div class="flex flex-col gap-2">
+            <div
+              class="flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-fondo-2)] text-blue-600 mb-1"
+            >
+              <i class="fa-solid fa-arrow-trend-up text-lg"></i>
+            </div>
+            <h3
+              class="text-lg font-bold tracking-wide text-[var(--color-texto-2)] font-sans-custom"
+            >
+              Hacia dónde voy
+            </h3>
+            <p
+              class="text-justify text-[var(--color-texto)] text-sm leading-relaxed"
+            >
+              Mi meta es seguir perfeccionando mis habilidades, construir
+              productos tecnológicos propios y llegar a ser un referente en el
+              desarrollo de software en Uruguay.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 8: Estudios y Certificaciones -->
+    <section
+      id="estudios"
+      class="font-sans-custom max-w-7xl mx-auto my-20 px-4 flex flex-col gap-10"
+    >
+      <!-- Encabezado de la Sección -->
+      <div
+        class="flex flex-col gap-1"
+        data-aos="fade-down"
+        data-aos-duration="1500"
+      >
+        <p class="text-xs font-bold tracking-widest text-gray-500 uppercase">
+          Formación
+        </p>
+        <h2
+          class="text-3xl font-bold text-[var(--color-texto-2)] tracking-tight"
+        >
+          Estudios & Certificaciones
+        </h2>
+      </div>
+
+      <!-- Contenedor Principal (2 Columnas en Escritorio: Estudios vs Cursos) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <!-- Bloque Izquierdo: Educación Formal -->
+        <div
+          class="flex flex-col gap-6"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+        >
+          <div class="flex items-center gap-3 mb-2">
+            <div
+              class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-graduation-cap text-base"></i>
+            </div>
+            <h3 class="font-bold text-[var(--color-texto-3)] text-xl">
+              Educación Formal
+            </h3>
+          </div>
+
+          <!-- Tarjeta de Estudio 1 -->
+          <div
+            class="relative pl-6 border-l-2 border-gray-200 flex flex-col gap-1 group"
+          >
+            <!-- Indicador de la línea de tiempo -->
+            <div
+              class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5 group-hover:bg-blue-500 transition-colors"
+            ></div>
+
+            <span
+              class="text-xs font-bold text-blue-600 bg-[var(--color-fondo-2)] px-2 py-0.5 rounded w-fit"
+              >2023 - Presente</span
+            >
+            <h4 class="font-bold text-[var(--color-texto-3)] text-base mt-1">
+              Ingeniería en Computación
+            </h4>
+            <p class="text-sm text-[var(--color-texto-2)] font-medium">
+              UDELAR/FING — Uruguay
+            </p>
+            <p class="text-xs text-[var(--color-texto)] mt-1">
+              Enfoque en desarrollo de software, algoritmos, bases de datos y
+              arquitectura de sistemas.
+            </p>
+          </div>
+
+          <!-- Tarjeta de Estudio 2 -->
+          <div
+            class="relative pl-6 border-l-2 border-gray-200 flex flex-col gap-1 group"
+          >
+            <!-- Indicador de la línea de tiempo -->
+            <div
+              class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5 group-hover:bg-blue-500 transition-colors"
+            ></div>
+
+            <span
+              class="text-xs font-bold text-[var(--color-texto-3)] bg-[var(--color-fondo-2)] px-2 py-0.5 rounded w-fit"
+              >2020 - 2023</span
+            >
+            <h4 class="font-bold text-[var(--color-texto-3)] text-base mt-1">
+              Bachillerato Fisico - Matematico
+            </h4>
+            <p class="text-sm text-[var(--color-texto-2)] font-medium">
+              Educación Media Superior
+            </p>
+            <p class="text-xs text-[var(--color-texto)] mt-1">
+              Enfoque en el desarrollo de pensamiento lógico-analítico y la
+              resolución de problemas mediante el cálculo y el método
+              científico, funcionando como la base principal para carreras de
+              ingeniería, arquitectura y ciencias duras.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloque Derecho: Certificaciones y Cursos -->
+        <div
+          class="flex flex-col gap-6"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <div class="flex items-center gap-3 mb-2">
+            <div
+              class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-award text-base"></i>
+            </div>
+            <h3 class="font-bold text-[var(--color-texto-3)] text-xl">
+              Cursos & Certificados
+            </h3>
+          </div>
+
+          <!-- Grid de Certificados Rápidos -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Certificado 1 -->
+            <div
+              class="border border-[var(--color-fondo-2)] rounded-2xl p-4 bg-[var(--color-fondo-2)] flex flex-col justify-between gap-4 hover:border-blue-200 transition-colors group shadow-2xl"
+            >
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-[10px] uppercase font-bold tracking-wider text-[var(--color-texto-3)]"
+                    >Udemy</span
+                  >
+                  <i
+                    class="fa-solid fa-certificate text-[var(--color-texto-2)] text-sm"
+                  ></i>
+                </div>
+                <h4
+                  class="font-bold text-[var(--color-texto-2)] text-sm leading-snug group-hover:text-blue-600 transition-colors"
+                >
+                  Desarrollo Full-stack
+                </h4>
+                <p class="text-xs text-[var(--color-texto)]">
+                  HTML5, CSS3, Tailwind CSS, JavaScript ES6+ y Python
+                </p>
+              </div>
+            </div>
+            <!-- Certificado 2 -->
+            <div
+              class="border border-[var(--color-fondo-2)] rounded-2xl p-4 bg-[var(--color-fondo-2)] flex flex-col justify-between gap-4 hover:border-blue-200 transition-colors group shadow-2xl"
+            >
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-[10px] uppercase font-bold tracking-wider text-[var(--color-texto-3)]"
+                    >Autodidacta</span
+                  >
+                  <i
+                    class="fa-solid fa-certificate text-[var(--color-texto-2)] text-sm"
+                  ></i>
+                </div>
+                <h4
+                  class="font-bold text-[var(--color-texto-2)] text-sm leading-snug group-hover:text-blue-600 transition-colors"
+                >
+                  Especialización en React & Next.js
+                </h4>
+                <p class="text-xs text-[var(--color-texto)]">
+                  Creación de aplicaciones SPA, manejo de estados y renderizado
+                  del lado del servidor.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECCION 4: Habilidades (Skills) -->
+    <section
+      id="skills"
+      class="font-sans-custom max-w-7xl mx-auto my-20 px-4 flex flex-col gap-10"
+    >
+      <!-- Encabezado de la Sección -->
+      <div
+        class="flex flex-col gap-1"
+        data-aos="fade-down"
+        data-aos-duration="1500"
+      >
+        <p class="text-xs font-bold tracking-widest text-gray-500 uppercase">
+          Conocimientos
+        </p>
+        <h2
+          class="text-3xl font-bold text-[var(--color-texto-2)] tracking-tight"
+        >
+          Habilidades Técnicas
+        </h2>
+      </div>
+
+      <!-- Contenedor de Categorías (Aquí puedes agregar más bloques como Backend o Herramientas luego) -->
+      <div class="w-full flex flex-col gap-8">
+        <!-- Categoría: Frontend -->
+        <div
+          class="border border-[var(--color-fondo-2)] rounded-2xl p-6 md:p-8 bg-[var(--color-fondo-2)] shadow-2xl flex flex-col gap-6"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <!-- Título de la Categoría -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-laptop-code text-base"></i>
+            </div>
+            <h3 class="font-bold text-[var(--color-texto-2)] text-lg">
+              Frontend Development
+            </h3>
+          </div>
+
+          <!-- Cuadrícula de Iconos (Responsiva y con efectos) -->
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 justify-items-center items-center"
+          >
+            <!-- JavaScript -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/js.png"
+                alt="JavaScript"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >JavaScript</span
+              >
+            </div>
+
+            <!-- CSS3 -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/css-3.png"
+                alt="CSS3"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >CSS3</span
+              >
+            </div>
+
+            <!-- Tailwind CSS -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/Tailwind_CSS_Logo.svg.png"
+                alt="Tailwind CSS"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Tailwind CSS</span
+              >
+            </div>
+
+            <!-- HTML5 -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/html-5.png"
+                alt="HTML5"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >HTML5</span
+              >
+            </div>
+
+            <!-- React -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/React-icon.svg.png"
+                alt="React"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >React</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Categoría: Backend -->
+        <div
+          class="border border-[var(--color-fondo-2)] rounded-2xl p-6 md:p-8 bg-[var(--color-fondo-2)] shadow-2xl flex flex-col gap-6"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <!-- Título de la Categoría -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-code text-base"></i>
+            </div>
+            <h3 class="font-bold text-[var(--color-texto-2)] text-lg">
+              Backend Development
+            </h3>
+          </div>
+
+          <!-- Cuadrícula de Iconos (Responsiva y con efectos) -->
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 justify-items-center items-center"
+          >
+            <!-- Node.js -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/node-js.png"
+                alt="node-js"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Node.JS</span
+              >
+            </div>
+
+            <!-- Firebase -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/pngegg.png"
+                alt="Firebase"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Firebase</span
+              >
+            </div>
+
+            <!-- Supabase -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/pngwing.com.png"
+                alt="SupaBase"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Supabase</span
+              >
+            </div>
+
+            <!-- Python -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/python_104451.png"
+                alt="Python"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Python</span
+              >
+            </div>
+            <!-- Java -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/java.png"
+                alt="SupaBase"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Java</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Categoría: Otros -->
+        <div
+          class="border border-[var(--color-fondo-2)] rounded-2xl p-6 md:p-8 bg-[var(--color-fondo-2)] shadow-2xl flex flex-col gap-6"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <!-- Título de la Categoría -->
+          <div class="flex items-center gap-3">
+            <div
+              class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-code text-base"></i>
+            </div>
+            <h3 class="font-bold text-[var(--color-texto-3)] text-lg">Otros</h3>
+          </div>
+
+          <!-- Cuadrícula de Iconos (Responsiva y con efectos) -->
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 justify-items-center items-center"
+          >
+            <!-- Git -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/git.png"
+                alt="git"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Git</span
+              >
+            </div>
+
+            <!-- GitHub -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/github-icon-seeklogo.png"
+                alt="github"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Github</span
+              >
+            </div>
+
+            <!-- Figma -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/Figma-logo.svg.png"
+                alt="Figma"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Figma</span
+              >
+            </div>
+
+            <!-- VS -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/Visual_Studio_Code_1.35_icon.svg.png"
+                alt="Visual Studio Code"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >Visual Studio Code</span
+              >
+            </div>
+            <!-- OpenAI -->
+            <div
+              class="flex flex-col items-center gap-3 group w-full p-4 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all"
+            >
+              <img
+                src="./src/icons_skills/vecteezy_openai-chatgpt-logo-icon_22227364.png"
+                alt="Openai"
+                class="w-14 h-14 object-contain transition-transform group-hover:scale-110 duration-300"
+              />
+              <span
+                class="text-xs font-semibold text-[var(--color-texto)] group-hover:text-gray-800 transition-colors"
+                >OpenAI</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="projects"
+      class="font-sans-custom max-w-7xl mx-auto my-20 flex flex-col gap-10 px-4"
+    >
+      <div
+        class="flex flex-col gap-1"
+        data-aos="fade-down"
+        data-aos-duration="1500"
+      >
+        <p class="text-xs font-bold tracking-widest text-gray-500 uppercase">
+          Portafolio
+        </p>
+        <h2
+          class="text-3xl font-bold text-[var(--color-texto-2)] tracking-tight"
+        >
+          Proyectos destacados
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-12">
+        <div
+          class="w-full border border-[var(--color-fondo-2)] rounded-2xl flex flex-col md:flex-row items-center justify-between overflow-hidden shadow-2xl bg-[var(--color-fondo-2)] transition-all hover:shadow-xl"
+          data-aos="zoom-in-right"
+          data-aos-duration="1000"
+        >
+          <div
+            class="w-full md:w-1/2 p-6 md:p-10 flex flex-col items-start gap-6"
+          >
+            <div class="flex items-center gap-3 cursor-pointer group">
+              <img
+                src="./src/logo.png"
+                alt="Logo AB Ingeniería"
+                class="w-10 h-10 transition-transform group-hover:scale-105 rounded-lg object-cover"
+              />
+              <h3
+                class="font-bold text-[var(--color-texto)] text-xl tracking-tight"
+              >
+                AB Ingeniería
+              </h3>
+            </div>
+
+            <p
+              class="text-[var(--color-texto-3)] text-justify text-sm leading-relaxed"
+            >
+              Landing page profesional desarrollada para una empresa de
+              ingeniería. Diseñada con enfoque en rendimiento, experiencia de
+              usuario y captación de clientes mediante formularios de contacto y
+              una presentación clara de servicios.
+            </p>
+
+            <div class="w-full">
+              <h4
+                class="text-xs uppercase font-bold tracking-widest text-gray-500 mb-2"
+              >
+                Tech Stack
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-md"
+                  >HTML5</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-blue-50 text-blue-600 rounded-md"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-yellow-50 text-yellow-700 rounded-md"
+                  >JavaScript</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-md"
+                  >CSS Grid</span
+                >
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 pt-2">
+              <a
+                href="#"
+                target="_blank"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+              >
+                Ver Demo
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-gray-800 transition-colors"
+              >
+                <i class="fa-brands fa-github text-base"></i> Código
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="w-full md:w-1/2 h-36 md:h-full min-h-[300px] relative overflow-hidden bg-gray-50"
+          >
+            <img
+              src="./src/Renders+Inmobiliarios,+Renders+Arquitecturas,+Renders+3D+(6).webp"
+              alt="Vista previa de AB Ingeniería"
+              class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-102"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="w-full flex items-center justify-center">
+        <button
+          class="bg-blue-600 py-3 px-10 rounded-xl text-white font-sans-custom tracking-wider hover:bg-blue-400 hover:scale-105 transition-all duration-300"
+        >
+          Ver todos
+        </button>
+      </div>
+    </section>
+
+    <section
+      id="contacto"
+      class="font-sans-custom max-w-7xl mx-auto mt-20 mb-10 px-4 flex flex-col gap-10"
+    >
+      <div
+        class="flex flex-col gap-1"
+        data-aos="fade-down"
+        data-aos-duration="1500"
+      >
+        <p class="text-xs font-bold tracking-widest text-gray-500 uppercase">
+          Hablemos
+        </p>
+        <h2
+          class="text-3xl font-bold text-[var(--color-texto-2)] tracking-tight"
+        >
+          Contacto y Ubicación
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div
+          class="lg:col-span-7 border border-[var(--color-fondo-2)] rounded-2xl p-6 md:p-8 bg-[var(--color-fondo-2)]flex flex-col gap-6 shadow-2xl"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+        >
+          <div class="flex flex-col gap-1">
+            <h3 class="text-xl font-bold text-[var(--color-texto-2)]">
+              Enviar un mensaje
+            </h3>
+            <p class="text-sm text-[var(--color-texto)]">
+              ¿Tienes un proyecto en mente o una propuesta laboral? Escríbeme.
+            </p>
+          </div>
+
+          <form id="contact-form" action="" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5 bg-[var(--color-fondo)]">
+                <label
+                  for="name"
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wider"
+                  >Nombre</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors bg-[var(--color-fondo)]"
+                  placeholder="Tu nombre"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  for="email"
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wider"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors bg-[var(--color-fondo)]"
+                  placeholder="correo@ejemplo.com"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label
+                for="subject"
+                class="text-xs font-bold text-gray-600 uppercase tracking-wider"
+                >Asunto</label
+              >
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors bg-[var(--color-fondo)]"
+                placeholder="¿En qué puedo ayudarte?"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label
+                for="message"
+                class="text-xs font-bold text-gray-600 uppercase tracking-wider"
+                >Mensaje</label
+              >
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none bg-[var(--color-fondo)]"
+                placeholder="Cuéntame más sobre tu idea..."
+              ></textarea>
+            </div>
+            <div class="w-full flex md:flex-row flex-col gap-5">
+              <button
+                id="button-send"
+                type="submit"
+                class="mt-2 w-full md:w-fit px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 group"
+              >
+                Enviar Mensaje
+                <i
+                  class="fa-solid fa-paper-plane text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                ></i>
+              </button>
+              <div
+                id="send-message"
+                class="w-full bg-green-600/30 border border-green-800 text-green-700 font-sans-custom py-2 rounded-xl text-center hidden"
+              >
+                Consulta enviada correctamente.
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div
+            class="border border-[var(--color-fondo-2)] rounded-2xl p-6 bg-[var(--color-fondo-2)] flex flex-col gap-4 shadow-2xl"
+            data-aos="fade-left"
+            data-aos-duration="1000"
+          >
+            <h3
+              class="text-sm font-bold text-[var(--color-texto-3)] uppercase tracking-wider"
+            >
+              Conectemos en redes
+            </h3>
+            <div class="grid grid-cols-3 gap-3">
+              <a
+                href="https://github.com/briann39"
+                target="_blank"
+                class="flex flex-col items-center justify-center py-3 border border-[var(--color-texto-2)] rounded-xl bg-[var(--color-fondo)] text-[var(--color-texto-2)] hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 transition-all gap-1.5"
+              >
+                <i class="fa-brands fa-github text-xl"></i>
+                <span class="text-xs font-medium">GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/briannn39"
+                target="_blank"
+                class="flex flex-col items-center justify-center py-3 border border-[var(--color-texto-2)] rounded-xl bg-[var(--color-fondo)] text-[var(--color-texto-2)] hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 transition-all gap-1.5"
+              >
+                <i class="fa-brands fa-linkedin-in text-xl"></i>
+                <span class="text-xs font-medium">LinkedIn</span>
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                class="flex flex-col items-center justify-center py-3 border border-[var(--color-texto-2)] rounded-xl bg-[var(--color-fondo)] text-[var(--color-texto-2)] hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 transition-all gap-1.5"
+              >
+                <i class="fa-brands fa-instagram text-xl"></i>
+                <span class="text-xs font-medium">Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm flex-1 min-h-[250px] relative"
+            data-aos="fade-left"
+            data-aos-duration="1000"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d209531.42398595563!2d-56.32924151528628!3d-34.82035973784155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f80ffc63c26a3%3A0x6e33e6060c5a176!2sMontevideo%2C%20Departamento%20de%20Montevideo!5e0!3m2!1ses!2suy!4v1710000000000!5m2!1ses!2suy"
+              class="w-full h-full border-0 absolute inset-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="font-sans-custom w-full bg-blue-600 py-8 pb-40 mt-20">
+      <div
+        class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <p class="text-sm text-gray-200 text-center md:text-left">
+          © 2026 <span class="font-bold text-gray-300">Brian Alvernas</span>.
+          Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-6 text-sm text-gray-200">
+          <p class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-xs text-blue-500"></i>
+            Uruguay
+          </p>
+          <p class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-bolt text-xs text-yellow-500"></i> Crafting
+            Digital Experiences
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100,
+        disable: window.innerWidth < 768,
+      });
+    </script>
+    <!-- SDK de EmailJS -->
+    <!-- 1. Asegúrate de tener el SDK cargado arriba de este script -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({
+          publicKey: "Q7ymhnG958uTojCki",
+        });
+      })();
+    </script>
+    <script type="text/javascript">
+      const contactForm = document.getElementById("contact-form");
+      const sendMessage = document.getElementById("send-message");
+      const buttonSend = document.getElementById("button-send");
+
+      contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        console.log("Enviando...");
+
+        try {
+          // Usamos await para esperar la respuesta del servidor
+          // Pasamos 'contactForm' directamente como 3er parámetro
+          const response = await emailjs.sendForm(
+            "service_mydr42v",
+            "template_24gtmju",
+            contactForm,
+          );
+
+          console.log("¡EXITO!", response.status, response.text);
+          sendMessage.style.display = "block";
+          buttonSend.style.display = "none";
+
+          contactForm.reset(); // Limpia el formulario tras el éxito
+        } catch (error) {
+          console.error("ERROR al enviar:", error);
+        }
+      });
+
+      function toggleMenu() {
+        const menu = document.getElementById("mobile-menu");
+        const icon = document.getElementById("menu-icon");
+
+        if (menu.classList.contains("hidden")) {
+          menu.classList.remove("hidden");
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-xmark");
+        } else {
+          menu.classList.add("hidden");
+          icon.classList.remove("fa-xmark");
+          icon.classList.add("fa-bars");
+        }
+      }
+
+      function goContact() {
+        window.location.hash = "contacto";
+      }
+
+      function goHero() {
+        window.location.hash = "hero";
+      }
+      const checkbox = document.getElementById("AcceptConditions");
+
+      // Al cargar la página, verificar si ya había un tema guardado
+      const temaGuardado = localStorage.getItem("temaSeleccionado") || "light";
+      document.documentElement.setAttribute("data-theme", temaGuardado);
+      checkbox.checked = temaGuardado === "dark";
+
+      // Escuchar cambios en el checkbox
+      checkbox.addEventListener("change", () => {
+        console.log("hola");
+        const nuevoTema = checkbox.checked ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", nuevoTema);
+        localStorage.setItem("temaSeleccionado", nuevoTema);
+      });
+      // Función para cambiar el tema
+      function cambiarTema(tema) {
+        document.documentElement.setAttribute("data-theme", tema);
+        // Opcional: guardar en localStorage para mantener el tema al recargar la página
+        localStorage.setItem("temaSeleccionado", tema);
+      }
+    </script>
+    <script>
+      const loader = document.getElementById("loader");
+
+      setTimeout(() => {
+        loader.classList.add("opacity-0");
+
+        setTimeout(() => {
+          loader.remove();
+        }, 700);
+      }, 1500);
+    </script>
+  </body>
+</html>
